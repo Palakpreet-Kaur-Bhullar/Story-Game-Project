@@ -1,0 +1,53 @@
+/* ================= GLOBAL TEXT FIX (GPU BUG PREVENTION) ================= */
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  backface-visibility: hidden;
+  transform: translateZ(0); /* prevents text ghosting */
+}
+
+/* ================= BASE BODY STYLE ================= */
+
+body {
+  background: black;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ================= FLASH LAYER (DO NOT ANIMATE BODY) ================= */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ================= WIN / LOSE EFFECTS ================= */
+
+body.win::before {
+  animation: winFlash 0.6s ease;
+}
+
+body.lose::before {
+  animation: loseFlash 0.6s ease;
+}
+
+/* Green Flash on Win */
+@keyframes winFlash {
+  0%   { background: #1e3c72; }
+  50%  { background: #00c853; }
+  100% { background: #1e3c72; }
+}
+
+/* Red Flash on Lose */
+@keyframes loseFlash {
+  0%   { background: #1e3c72; }
+  50%  { background: #d50000; }
+  100% { background: #1e3c72; }
+}

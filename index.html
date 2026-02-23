@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      * {
+        text-align: center;
+      }
+      #start-game-button {
+        height: 50px;
+        width: 100px;
+        padding: 15px;
+        text-align: center;
+        color:black;
+        font-weight: bold;
+        border-radius: 15px;
+        background-color: green;
+        
+      }
+      #start-game-button:hover {
+        background-color: rgb(4, 147, 4);
+      }
+
+      #score {
+        height: 50px;
+        width: 100px;
+        padding: 15px;
+        text-align: center;
+        font-weight: bold;
+        border-radius: 15px;
+        background-color: lightcoral;
+        display: inline;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="score">Lives left: <span id="current_score">7</span></div>
+    <button id="start-game-button">Start</button>
+    <div id="box"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+    <script src="card3.js">
+      
+    </script>
+  </body>
+</html>
